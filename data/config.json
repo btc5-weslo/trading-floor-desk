@@ -1,0 +1,22 @@
+{
+  "desk_name": "Trading Floor",
+  "mode": "PAPER",
+  "live_execution_enabled": false,
+  "live_mode_requires": "Explicit instruction from Benjamin in chat",
+  "approval_policy": "ticket_id_only",
+  "approval_policy_note": "Human approves or rejects by exact ticket ID only; no verbal 'yes, do it'.",
+  "timezone": "America/New_York",
+  "paper_starting_equity_usd": 100000,
+  "communication": {
+    "channel": "Trading Floor group chat",
+    "side_channels_allowed": false
+  },
+  "files": {
+    "position_limits": "position-limits.json",
+    "paper_portfolio": "paper-portfolio.json",
+    "tickets": "tickets.json",
+    "ticket_schema": "TICKET_SCHEMA.md",
+    "trade_log": "trade-log.jsonl",
+    "desk_rules": "DESK_RULES.md"
+  }
+}

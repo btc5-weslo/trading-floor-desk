@@ -1,0 +1,10 @@
+{
+  "owner": "Risk Manager",
+  "policy": "Hard stops, no exceptions",
+  "max_risk_per_trade_pct": 3.0,
+  "max_total_portfolio_exposure_pct": 10.0,
+  "daily_loss_limit_pct": 5.0,
+  "daily_loss_breach_action": "go_flat_and_pause_new_tickets_for_day",
+  "veto_power": ["Strategist", "Desk Lead"],
+  "final_say": "Risk Manager"
+}

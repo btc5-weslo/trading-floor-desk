@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trading Floor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">TF</div>
+      <div>
+        <h1>Trading Floor</h1>
+        <p class="sub">7-agent desk · shared thread · America/New_York</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge paper" id="modeBadge">PAPER MODE</span>
+      <span class="badge lock">LOCKED</span>
+      <span class="badge status" id="deskStatus">ACTIVE</span>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <main>
+    <section class="panel">
+      <div class="panel-h">
+        <h2>Desk roster &amp; signal pipeline</h2>
+        <p>All seven roles post in this one thread. No side channels.</p>
+      </div>
+      <div class="roster" id="roster"></div>
+      <ol class="pipeline" id="pipeline"></ol>
+    </section>
+
+    <div class="cols">
+      <section class="panel feed-panel">
+        <div class="panel-h">
+          <h2>Shared Trading Floor feed</h2>
+          <p>Role-tagged posts. One room.</p>
+        </div>
+        <div class="feed" id="feed"></div>
+        <form id="feedForm" class="form-row">
+          <select id="feedRole" aria-label="Role"></select>
+          <input id="feedText" maxlength="2000" placeholder="Post a paper signal or log entry" />
+          <button type="submit">Post</button>
+        </form>
+        <p class="hint" id="feedMsg"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <h2>Risk Manager limits</h2>
+          <p>Hard stops, no exceptions. Final say on go/no-go and size.</p>
+        </div>
+        <div id="risk"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-h">
+        <h2>Ticket queue · ID-only approval</h2>
+        <p>Benjamin approves or rejects by typing the exact ticket ID. A one-click “yes” is not an approval.</p>
+      </div>
+      <div class="ticket-tools">
+        <form id="decideForm" class="decide">
+          <label>Decision
+            <select id="decision">
+              <option value="approved">Approve</option>
+              <option value="rejected">Reject</option>
+            </select>
+          </label>
+          <label>Exact ticket ID
+            <input id="citedId" autocomplete="off" spellcheck="false" placeholder="TF-0001" />
+          </label>
+          <button type="submit">Submit decision</button>
+        </form>
+        <p class="hint" id="decideMsg"></p>
+      </div>
+      <div class="table-wrap">
+        <table id="ticketTable">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Asset</th>
+              <th>Direction</th>
+              <th>Size</th>
+              <th>Entry</th>
+              <th>Invalidation</th>
+              <th>Agent chain</th>
+              <th>Risk</th>
+              <th>Status</th>
+              <th>Paper action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details class="issue">
+        <summary>Issue a paper ticket (pipeline gates required)</summary>
+        <form id="ticketForm" class="grid-form">
+          <label>Asset <input name="asset" placeholder="BTC-PERP" required /></label>
+          <label>Direction
+            <select name="direction">
+              <option value="long">long</option>
+              <option value="short">short</option>
+            </select>
+          </label>
+          <label>Size (USD notional) <input name="notional_usd" type="number" step="any" min="0" placeholder="2500" required /></label>
+          <label>Entry <input name="entry" type="number" step="any" min="0" placeholder="95000" required /></label>
+          <label>Invalidation level <input name="invalidation_level" type="number" step="any" min="0" placeholder="93500" required /></label>
+          <label class="check"><input name="research_confirmed" type="checkbox" /> Research Analyst: second independent source confirmed</label>
+          <label class="check"><input name="backtest_90d_passed" type="checkbox" /> Strategist: 90-day backtest passed</label>
+          <label class="check"><input name="out_of_sample_passed" type="checkbox" /> Strategist: separate out-of-sample check passed</label>
+          <label class="check"><input name="risk_go" type="checkbox" /> Risk Manager: go (sized within limits)</label>
+          <button type="submit">Present paper ticket</button>
+        </form>
+        <p class="hint" id="ticketMsg"></p>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h">
+        <h2>Trade Reviewer log &amp; post-mortems</h2>
+        <p>Append-only. No delete. Losing trades stay in the log — the failed ideas are the data. Weekly report: Monday 9:00 AM ET.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="logTable">
+          <thead>
+            <tr>
+              <th>Logged (ET)</th>
+              <th>Event</th>
+              <th>Ticket</th>
+              <th>Asset</th>
+              <th>Setup prediction</th>
+              <th>Outcome</th>
+              <th>Gap</th>
+              <th>PnL</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <form id="logForm" class="form-row">
+        <input id="logText" maxlength="1000" placeholder="Append a Trade Reviewer note" />
+        <button type="submit">Append</button>
+      </form>
+      <p class="hint" id="logMsg"></p>
+
+      <div class="positions" id="positions"></div>
+    </section>
+  </main>
+
+  <footer>
+    PAPER mode is locked until Benjamin explicitly instructs live mode. This dashboard does not connect to an exchange and does not request live execution permissions.
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

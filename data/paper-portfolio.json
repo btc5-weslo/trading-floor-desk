@@ -1,0 +1,12 @@
+{
+  "mode": "PAPER",
+  "starting_equity_usd": 100000,
+  "current_equity_usd": 100000,
+  "daily_realized_pnl_usd": 0,
+  "daily_unrealized_pnl_usd": 0,
+  "total_exposure_usd": 0,
+  "total_exposure_pct": 0,
+  "desk_paused_for_day": false,
+  "trading_date": "2026-12-28",
+  "open_positions": []
+}
